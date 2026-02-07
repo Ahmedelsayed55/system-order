@@ -7,11 +7,16 @@ import { NavLink, useNavigate } from 'react-router-dom';
 
 const AdminSideBar = () => {
       const Navigate =useNavigate()
+      const links = [
+        {name:"Order",icon:<MdProductionQuantityLimits />,path:"order"},
+        {name:"State",icon:<GiMatterStates />,path:"state"},
+        {name:"User Control",icon:<FaUsersCog />,path:"users"},
+      ]
   return (
     <div className="flex flex-col py-10 px-4 h-screen">
       <div className="flex flex-col gap-5 ">
         <NavLink
-          to="dashboard"
+          to="."
           end
           className={({ isActive }) =>
             ` shadow shadow-blue-300 flex gap-3 items-center py-3 px-6 rounded active:scale-105   ${isActive ? "bg-linear-to-bl from-[#051131] to-[#0c1b44] border-l-4 border-l-purple-500" : ""}`
@@ -19,30 +24,20 @@ const AdminSideBar = () => {
         >
           <LuLayoutDashboard /> Dashboard
         </NavLink>
-        <NavLink
-          to="order"
-          className={({ isActive }) =>
-            ` shadow shadow-blue-300 flex gap-3 items-center py-3 px-6 rounded active:scale-105   ${isActive ? "bg-linear-to-bl from-[#051131] to-[#0c1b44] border-l-4 border-l-purple-500" : ""}`
-          }
-        >
-          <MdProductionQuantityLimits /> Order
-        </NavLink>
-        <NavLink
-          to="state"
-          className={({ isActive }) =>
-            ` shadow shadow-blue-300 flex gap-3 items-center py-3 px-6 rounded active:scale-105   ${isActive ? "bg-linear-to-bl from-[#051131] to-[#0c1b44] border-l-4 border-l-purple-500" : ""}`
-          }
-        >
-          <GiMatterStates /> State
-        </NavLink>
-        <NavLink
-          to="users"
-          className={({ isActive }) =>
-            ` shadow shadow-blue-300 flex gap-3 items-center py-3 px-6 rounded active:scale-105   ${isActive ? "bg-linear-to-bl from-[#051131] to-[#0c1b44] border-l-4 border-l-purple-500" : ""}`
-          }
-        >
-         <FaUsersCog /> User Control
-        </NavLink>
+            {
+              links.map((link,index)=>(
+                <NavLink
+                  key={index}
+                  to={link.path}
+                  className={({ isActive }) =>
+                    ` shadow shadow-blue-300 flex gap-3 items-center py-3 px-6 rounded active:scale-105   ${isActive ? "bg-linear-to-bl from-[#051131] to-[#0c1b44] border-l-4 border-l-purple-500" : ""}`
+                  }
+                >
+                  {link.icon} {link.name}
+                </NavLink>
+              ))
+            }
+
       </div>
         <div className="grow"></div>
       <div className="flex flex-col ">
